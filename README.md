@@ -68,9 +68,10 @@ cd drive-mount-mac
 chmod +x drive-mount
 ```
 
-3. (Optional) Add to your PATH for system-wide access:
+3. Move script to system-wide location:
 ```bash
-sudo ln -s $(pwd)/drive-mount /usr/local/bin/drive-mount
+sudo mv drive-mount /usr/local/bin/drive-mount
+sudo chmod +x /usr/local/bin/drive-mount
 ```
 
 ## Usage
@@ -78,7 +79,7 @@ sudo ln -s $(pwd)/drive-mount /usr/local/bin/drive-mount
 ### Interactive Mount (Recommended)
 
 ```bash
-sudo ./drive-mount
+sudo drive-mount
 ```
 
 This will:
@@ -91,7 +92,7 @@ This will:
 ### Check Mount Status
 
 ```bash
-./drive-mount status
+drive-mount status
 ```
 
 Shows the current `anylinuxfs` mount status.
@@ -99,7 +100,7 @@ Shows the current `anylinuxfs` mount status.
 ### Unmount Current Drive
 
 ```bash
-sudo ./drive-mount unmount
+sudo drive-mount unmount
 ```
 
 Cleanly unmounts the currently mounted drive.
@@ -108,18 +109,18 @@ Cleanly unmounts the currently mounted drive.
 
 **Save a password for future use:**
 ```bash
-sudo ./drive-mount remember
+sudo drive-mount remember
 ```
 
 **Remove saved passwords:**
 ```bash
-sudo ./drive-mount forget
+sudo drive-mount forget
 ```
 
 ### View Help
 
 ```bash
-./drive-mount help
+drive-mount help
 ```
 
 ## Examples
@@ -127,7 +128,7 @@ sudo ./drive-mount forget
 ### Mount an Unencrypted NTFS Drive
 
 ```bash
-$ sudo ./drive-mount
+$ sudo drive-mount
 
 Available partitions:
 
@@ -148,7 +149,7 @@ Selected: My Drive 1.0 TB disk4s2
 ### Mount an Encrypted BitLocker Drive
 
 ```bash
-$ sudo ./drive-mount
+$ sudo drive-mount
 
 Available partitions:
 
@@ -174,7 +175,7 @@ Save this password to macOS Keychain? (y/n): y
 ### Mount with Saved Password
 
 ```bash
-$ sudo ./drive-mount
+$ sudo drive-mount
 
 [1] BitLocker Drive 2.0 TB disk5s1 🔒 (not mounted)
 
@@ -191,7 +192,7 @@ Selected: BitLocker Drive 2.0 TB disk5s1
 ### Unmount and Switch Drives
 
 ```bash
-$ sudo ./drive-mount
+$ sudo drive-mount
 
 [1] Drive A ⭘ (not mounted)
 [2] Drive B 🔗 (mounted at /Volumes/DriveB)
@@ -337,7 +338,7 @@ For issues, questions, or suggestions:
 - This script requires `sudo` for mount operations
 - Passwords are stored in macOS Keychain (system-level encryption)
 - No passwords are logged or stored in plain text files
-- Review the script before running: `cat drive-mount`
+- Review the script before running: `cat /usr/local/bin/drive-mount`
 
 ---
 
